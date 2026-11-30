@@ -1,6 +1,6 @@
 Name:		ghostty
 Version:	1.4.0
-Release:	2
+Release:	3
 Summary:	Cross-platform terminal emulator
 # The application is MIT. The terminal core also includes wuffs
 # (MIT and Apache-2.0), pixels (CC0-1.0), and uucode (MIT).
@@ -33,10 +33,23 @@ BuildRequires:	pkgconfig(wayland-client)
 BuildRequires:	pkgconfig(x11)
 BuildRequires:	pkgconfig(zlib)
 BuildRequires:	zig >= 0.17.0
+Requires:	ghostty-terminfo = %{EVRD}
 
 %description
 Ghostty is a fast, feature-rich, and cross-platform terminal
 emulator that uses platform-native UI and GPU acceleration.
+
+%package terminfo
+Summary:	Terminal descriptions for Ghostty
+Group:		System/Libraries
+Supplements:	ncurses
+# 1.4.0-2 owns these files. Upgrade it with this package.
+Conflicts:	ghostty < 1.4.0-3
+
+%description terminfo
+Terminal descriptions for Ghostty and for programs that implement
+the same sequences, including KDE kwi. The primary name is
+xterm-ghostty. ghostty is an alias.
 
 %prep
 %autosetup -p1 -n ghostty-%{version} -a 1
@@ -88,12 +101,14 @@ rm -rf %{buildroot}%{_includedir}/ghostty \
 %{_datadir}/nvim/site/ftdetect/ghostty.vim
 %{_datadir}/nvim/site/ftplugin/ghostty.vim
 %{_datadir}/nvim/site/syntax/ghostty.vim
-%{_datadir}/terminfo/g/ghostty
-%{_datadir}/terminfo/ghostty.terminfo
-%{_datadir}/terminfo/x/xterm-ghostty
 %{_datadir}/vim/vimfiles/compiler/ghostty.vim
 %{_datadir}/vim/vimfiles/ftdetect/ghostty.vim
 %{_datadir}/vim/vimfiles/ftplugin/ghostty.vim
 %{_datadir}/vim/vimfiles/syntax/ghostty.vim
 %{_datadir}/zsh/site-functions/_ghostty
 %{_userunitdir}/app-com.mitchellh.ghostty.service
+
+%files terminfo
+%{_datadir}/terminfo/g/ghostty
+%{_datadir}/terminfo/ghostty.terminfo
+%{_datadir}/terminfo/x/xterm-ghostty
